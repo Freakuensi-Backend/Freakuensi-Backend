@@ -32,7 +32,7 @@ export const config = {
   sessionIdleMinutes: Number(env.SESSION_IDLE_MINUTES || 120),
   // Cookie wajib Secure (HTTPS) di produksi. Matikan HANYA kalau CMS diakses lewat HTTP di jaringan lokal.
   cookieSecure: env.COOKIE_SECURE ? env.COOKIE_SECURE === 'true' : isProd,
-  corsOrigins: daftar(env.CORS_ORIGINS),
+  corsOrigins: (daftar(env.CORS_ORIGINS).length ? daftar(env.CORS_ORIGINS) : ['*']),
   // Di Vercel semua request lewat proxy: tanpa ini IP semua pengunjung tampak sama (rate limit salah sasaran)
   trustProxy: env.TRUST_PROXY || (isVercel ? '1' : ''),
   // Kosong = panel admin bisa diakses dari mana saja. Isi untuk membatasi ke IP/CIDR tertentu.
