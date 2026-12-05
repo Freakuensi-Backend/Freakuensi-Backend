@@ -16,6 +16,7 @@ router.use(rateLimit({ windowMs: 60_000, limit: 300, standardHeaders: 'draft-7',
 
 router.use((req, res, next) => {
   res.set('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
+  res.set('Vary', 'Origin');
   res.set('Cross-Origin-Resource-Policy', 'cross-origin');
   next();
 });
