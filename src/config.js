@@ -17,7 +17,7 @@ if (isProd && /ganti|changeme|dev-only|isi-/i.test(sessionSecret)) {
   throw new Error('SESSION_SECRET masih berupa placeholder. Buat yang acak (lihat .env.example).');
 }
 
-const daftar = (v) => (v || '').split(',').map((s) => s.trim()).filter(Boolean);
+const daftar = (v) => (v || '').split(',').map((s) => s.trim().replace(/^['"]|['"]$/g, '')).filter(Boolean);
 
 export const config = {
   port: Number(env.PORT || 4000),
