@@ -41,9 +41,7 @@ export const config = {
   // ---- Perpustakaan ----
   // Alamat publik backend ini (dipakai membentuk tautan berkas EPUB/sampul yang dibaca browser).
   // Di Vercel otomatis memakai domain produksi proyek; isi PUBLIC_BASE_URL kalau memakai domain sendiri.
-  publicBaseUrl: (env.PUBLIC_BASE_URL
-    || (env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${env.VERCEL_PROJECT_PRODUCTION_URL}` : 'https://freakuensi-backend.vercel.app')
-  ).replace(/\/+$/, ''),
+  publicBaseUrl: 'https://freakuensi-backend.vercel.app',
   // Fungsi Vercel menerima isi request maksimal 4,5 MB, jadi batas unggahan di sana dibuat 4 MB
   maxEpubMb: Number(env.MAX_EPUB_MB || (isVercel ? 4 : 50)),
   maxImageMb: Number(env.MAX_IMAGE_MB || (isVercel ? 4 : 8)),
