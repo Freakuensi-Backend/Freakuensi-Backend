@@ -1,0 +1,10 @@
+node_modules/
+.vite/
+tmp/
+*.bak
+.env*
+!.env.example
+.DS_Store
+.vercel
+cookies.txt
+storage/

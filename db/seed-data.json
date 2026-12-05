@@ -1,0 +1,192 @@
+{
+  "profil": {
+    "nama": "Anggit Putera",
+    "soundcloud": "https://soundcloud.com/anggitputera",
+    "email": "freakuensi@tutamail.com"
+  },
+  "Narasi": [
+    {
+      "judul": "Catatan dari ruang latihan",
+      "jenis": "Catatan",
+      "tanggal": "2026-09-28",
+      "ringkas": "Hal-hal kecil yang saya tulis di sela latihan: nada yang meleset, lampu yang berdengung, dan ide yang datang di menit terakhir.",
+      "tautan": "",
+      "contoh": true
+    },
+    {
+      "judul": "Menulis lagu seperti mencatat cuaca",
+      "jenis": "Esai",
+      "tanggal": "2026-08-14",
+      "ringkas": "Kadang lagu bukan dikarang, tapi dicatat. Tentang menunggu kalimat yang pantas lewat, lalu cepat-cepat menangkapnya.",
+      "tautan": "",
+      "contoh": true
+    },
+    {
+      "judul": "Puisi untuk jam tiga pagi",
+      "jenis": "Puisi",
+      "tanggal": "2026-07-02",
+      "ringkas": "Pendek, agak gelap, dan ditulis ketika kota sudah diam.",
+      "tautan": "",
+      "contoh": true
+    },
+    {
+      "judul": "Kenapa saya masih merekam di kamar",
+      "jenis": "Esai",
+      "tanggal": "2026-05-19",
+      "ringkas": "Studio besar itu bagus, tapi ada suara yang cuma lahir di kamar sendiri. Ini alasannya.",
+      "tautan": "",
+      "contoh": true
+    }
+  ],
+  "buku": [
+    {
+      "judul": "Freakuensi",
+      "status": "Sedang ditulis",
+      "tahun": "2026",
+      "warna": "sun",
+      "ringkas": "Kumpulan Narasi tentang bunyi, kota, dan orang-orang yang lewat di antaranya.",
+      "tautan": "",
+      "contoh": true
+    },
+    {
+      "judul": "Buku Catatan Bunyi",
+      "status": "Terbit",
+      "tahun": "2025",
+      "warna": "pink",
+      "ringkas": "Catatan harian seorang pembuat musik: sketsa lirik, daftar belanja kabel, dan cerita di balik tiap rekaman.",
+      "tautan": "",
+      "contoh": true
+    },
+    {
+      "judul": "Zine Monster Kecil",
+      "status": "Segera",
+      "tahun": "2026",
+      "warna": "mint",
+      "ringkas": "Zine doodle dan puisi pendek tentang hal-hal yang takut kita akui.",
+      "tautan": "",
+      "contoh": true
+    }
+  ],
+"musik": [
+    {
+      "judul": "Semua rilisan di SoundCloud",
+      "jenis": "Katalog",
+      "tahun": "2026",
+      "ringkas": "Single, demo, dan rekaman mentah yang diunggah ke profil SoundCloud.",
+      "tautan": "https://soundcloud.com/anggitputera"
+    },
+    {
+      "judul": "Catatan musik",
+      "jenis": "Catatan",
+      "tanggal": "2026-10-14",
+      "ringkas": "=Tambah catatanmu di sini.",
+      "tautan": "",
+      "contoh": false
+    }
+  ],
+  "lagu": [
+    {
+      "url": "https://soundcloud.com/anggitputera/neo-nazi",
+      "judul": "neo nazi"
+    },
+    {
+      "url": "https://soundcloud.com/anggitputera/freeway",
+      "judul": "freeway"
+    },
+    {
+      "url": "https://soundcloud.com/anggitputera/never-give-up",
+      "judul": "never give up"
+    },
+    {
+      "url": "https://soundcloud.com/anggitputera/song-to-my-friend-reggae",
+      "judul": "SONG TO MY FRIEND REGGAE"
+    },
+    {
+      "url": "https://soundcloud.com/anggitputera/tak-ada-garuda-didadaku",
+      "judul": "TAK ADA GARUDA DIDADAKU!"
+    },
+    {
+      "url": "https://soundcloud.com/anggitputera/lugu-mix",
+      "judul": "Lugu Mix"
+    }
+  ],
+  "project": [
+    {
+      "nama": "Arsip Bunyi",
+      "peran": "Pendiri",
+      "tahun": "2026",
+      "tag": [
+        "Rekaman lapangan",
+        "Arsip"
+      ],
+      "ringkas": "Mengumpulkan bunyi sehari-hari — pasar, stasiun, hujan di atap seng — jadi perpustakaan terbuka.",
+      "tautan": "",
+      "contoh": true
+    },
+    {
+      "nama": "Kelas Menulis Lagu",
+      "peran": "Pengajar",
+      "tahun": "2025",
+      "tag": [
+        "Workshop",
+        "Menulis"
+      ],
+      "ringkas": "Kelas kecil untuk pemula yang ingin berani menyelesaikan lagu pertamanya.",
+      "tautan": "",
+      "contoh": true
+    },
+    {
+      "nama": "Freakuensi (situs ini)",
+      "peran": "Perancang & penulis",
+      "tahun": "2026",
+      "tag": [
+        "Web",
+        "Doodle"
+      ],
+      "ringkas": "Rumah digital untuk semua karya, dibuat dari HTML, CSS, dan banyak doodle.",
+      "tautan": ""
+    },
+    {
+      "nama": "Zine Doodle",
+      "peran": "Ilustrator",
+      "tahun": "2025",
+      "tag": [
+        "Zine",
+        "Ilustrasi"
+      ],
+      "ringkas": "Zine cetak terbatas berisi monster-monster kecil dan puisi pendek.",
+      "tautan": "",
+      "contoh": true
+    }
+  ],
+  "partnership": [
+    {
+      "nama": "Komunitas Musik Lokal",
+      "bentuk": "Kolaborasi pentas",
+      "ringkas": "Menggarap malam musik bulanan bersama musisi kota.",
+      "tautan": "",
+      "warna": "sky"
+    },
+    {
+      "nama": "Penerbit Indie",
+      "bentuk": "Penerbitan buku",
+      "ringkas": "Mitra untuk menerbitkan kumpulan Narasi dan zine.",
+      "tautan": "",
+      "warna": "pink"
+    },
+    {
+      "nama": "Studio Rekaman Kamar",
+      "bentuk": "Produksi musik",
+      "ringkas": "Tempat bertukar alat, ruang, dan telinga kedua.",
+      "tautan": "",
+      "warna": "mint"
+    }
+  ],
+  "kolaborasi": [
+    "Kolaborasi pengembangan aplikasi",
+    "Sharing playlist & musik",
+    "Kolaborasi musik & rekaman",
+    "art work & ilustrasi",
+    "Proyek buku & zine"
+  ]
+}

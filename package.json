@@ -1,0 +1,38 @@
+{
+  "name": "freakuensi-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API Express + PostgreSQL untuk situs Frekuensi: dibaca Landing, ditulis lewat CMS.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "migrate": "node scripts/migrate.js",
+    "seed": "node scripts/seed.js",
+    "create-admin": "node scripts/create-admin.js",
+    "test": "node --test --test-concurrency=1 \"test/*.test.js\"",
+    "impor-berkas": "node scripts/impor-berkas.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.7",
+    "express": "^4.22.3",
+    "express-rate-limit": "^8.7.1",
+    "fast-xml-parser": "^5.11.2",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.4.0",
+    "nodemailer": "^10.1.1",
+    "pg": "^8.23.1",
+    "sharp": "^0.35.5",
+    "yauzl": "^3.4.0"
+  },
+  "devDependencies": {
+    "jszip": "^3.10.2"
+  }
+}
