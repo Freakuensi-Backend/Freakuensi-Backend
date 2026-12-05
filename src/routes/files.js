@@ -11,7 +11,7 @@ import { POLA_KEY } from '../lib/storage.js';
  * CORS: epub.js di domain landing mengunduh EPUB dari sini, jadi domain landing harus ada di CORS_ORIGINS.
  */
 const router = Router();
-const corsOrigin = config.corsOrigins.includes('*') ? '*' : config.corsOrigins;
+const corsOrigin = '*';
 router.use(cors({
   origin: corsOrigin,
   methods: ['GET', 'HEAD', 'OPTIONS'],

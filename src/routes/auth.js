@@ -10,7 +10,7 @@ import { catat } from '../audit.js';
 import { query } from '../db.js';
 
 const router = Router();
-const corsOrigin = config.corsOrigins.includes('*') ? '*' : config.corsOrigins;
+const corsOrigin = '*';
 router.use(cors({ origin: corsOrigin, credentials: true, methods: ['GET','POST','OPTIONS'], allowedHeaders: ['Content-Type','X-CSRF-Token'], maxAge: 600 }));
 const wrap = (fn) => (req, res, next) => fn(req, res).catch(next);
 

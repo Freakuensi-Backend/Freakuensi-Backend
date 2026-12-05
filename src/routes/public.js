@@ -9,7 +9,6 @@ import { ambilProfil, ambilResource, bangunPayloadPublik } from '../public-data.
 const router = Router();
 
 // API publik: hanya-baca, tanpa login. Hanya domain di CORS_ORIGINS yang boleh membaca dari browser.
-console.log('CORS_ORIGINS=', JSON.stringify(config.corsOrigins));
 const corsOrigin = '*';
 router.use(cors({ origin: corsOrigin, methods: ['GET', 'HEAD', 'OPTIONS'], maxAge: 600 }));
 

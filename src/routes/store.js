@@ -37,7 +37,7 @@ router.post('/midtrans/notification', bungkus(async (req, res) => {
   ok(res, { diproses: true });
 }));
 
-const corsOrigin = config.corsOrigins.includes('*') ? '*' : config.corsOrigins;
+const corsOrigin = '*';
 router.use(cors({ origin: corsOrigin, methods: ['GET', 'POST', 'OPTIONS'], allowedHeaders: ['Content-Type'], maxAge: 600 }));
 router.use((req, res, next) => { res.set('Cache-Control', 'no-store'); next(); });
 

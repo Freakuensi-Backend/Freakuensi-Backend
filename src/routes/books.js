@@ -8,7 +8,7 @@ import { ApiError, bungkus, ok, penangananError } from '../lib/respons.js';
 
 /** Metadata buku untuk pembaca & katalog. Respons memakai format seragam { ok, data, meta }. */
 const router = Router();
-const corsOrigin = config.corsOrigins.includes('*') ? '*' : config.corsOrigins;
+const corsOrigin = '*';
 router.use(cors({ origin: corsOrigin, methods: ['GET', 'HEAD', 'OPTIONS'], maxAge: 600 }));
 router.use(rateLimit({ windowMs: 60_000, limit: 120, standardHeaders: 'draft-7', legacyHeaders: false }));
 router.use((req, res, next) => {

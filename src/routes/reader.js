@@ -12,7 +12,7 @@ import { ApiError, bungkus, ok, penangananError } from '../lib/respons.js';
  * di database hanya hash token yang tersimpan. Data pembaca TIDAK pernah ditampilkan ke publik.
  */
 const router = Router();
-const corsOrigin = config.corsOrigins.includes('*') ? '*' : config.corsOrigins;
+const corsOrigin = '*';
 router.use(cors({
   origin: corsOrigin,
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
