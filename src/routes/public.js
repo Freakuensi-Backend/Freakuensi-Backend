@@ -10,7 +10,7 @@ const router = Router();
 
 // API publik: hanya-baca, tanpa login. Hanya domain di CORS_ORIGINS yang boleh membaca dari browser.
 console.log('CORS_ORIGINS=', JSON.stringify(config.corsOrigins));
-const corsOrigin = config.corsOrigins.includes('*') ? '*' : config.corsOrigins;
+const corsOrigin = '*';
 router.use(cors({ origin: corsOrigin, methods: ['GET', 'HEAD', 'OPTIONS'], maxAge: 600 }));
 
 router.use(rateLimit({ windowMs: 60_000, limit: 300, standardHeaders: 'draft-7', legacyHeaders: false }));
