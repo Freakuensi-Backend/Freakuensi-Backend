@@ -135,7 +135,10 @@ export function sameOriginOnly(req, res, next) {
   if (origin) {
     let host;
     try { host = new URL(origin).host; } catch { host = ''; }
-    const diizinkan = host === req.headers.host || config.corsOrigins.includes(origin);
+    const diizinkan = host === req.headers.host ||
+      config.corsOrigins.some((o) => {
+        try { return new URL(o.trim().replace(/\/+$/, '')).host === host; } catch { return o.trim() === origin; }
+      });
     if (!diizinkan) return res.status(403).json({ error: 'Asal request tidak diizinkan' });
   }
   next();
