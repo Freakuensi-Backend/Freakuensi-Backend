@@ -8,7 +8,7 @@ import { ApiError, bungkus, ok, penangananError } from '../lib/respons.js';
 import { ambilTarif, modeTarif, NAMA_TIPE } from '../lib/shipping.js';
 import { buatTransaksi, siap as midtransSiap, signatureSah, snapBase, urlSnapJs } from '../lib/midtrans.js';
 import { kodePesanan, LABEL_STATUS, samaToken, terapkanNotifikasi, tokenStatus } from '../lib/pesanan.js';
-import { penggunaDariRequest } from '../lib/akun.js';
+import { wajibLogin } from '../lib/akun.js';
 
 /**
  * API Store untuk landing. Format respons seragam { ok, data }.
@@ -174,7 +174,7 @@ function validasiPembeli(p) {
 }
 
 /* ---------- Checkout ---------- */
-router.post('/checkout', batas(10 * 60_000, 12, 'Terlalu banyak percobaan checkout, coba lagi nanti'), bungkus(async (req, res) => {
+router.post('/checkout', batas(10 * 60_000, 12, 'Terlalu banyak percobaan checkout, coba lagi nanti'), wajibLogin, bungkus(async (req, res) => {
   if (!midtransSiap()) throw new ApiError(503, 'PEMBAYARAN_BELUM_SIAP', 'Pembayaran belum aktif. Coba lagi nanti.');
   const items = validasiItems(req.body?.items);
   const pembeli = validasiPembeli(req.body?.pembeli);
@@ -220,9 +220,7 @@ router.post('/checkout', batas(10 * 60_000, 12, 'Terlalu banyak percobaan checko
         subtotal, pilih.harga, biayaLayanan, total, berat, statusToken]
     );
     const pesananId = rows[0].id;
-    // Bila pembeli sedang login, pesanan terhubung ke akunnya (dilihat di menu Akun)
-    const pengguna = await penggunaDariRequest(req).catch(() => null);
-    if (pengguna) await client.query('update pesanan set pengguna_id = $2 where id = $1', [pesananId, pengguna.id]);
+    await client.query('update pesanan set pengguna_id = $2 where id = $1', [pesananId, req.pengguna.id]);
     for (const i of rinci) {
       await client.query(
         `insert into pesanan_item (pesanan_id, varian_id, produk_nama, varian_nama, harga, qty, berat_gram) values ($1,$2,$3,$4,$5,$6,$7)`,
