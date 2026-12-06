@@ -46,6 +46,16 @@ export const config = {
   maxEpubMb: Number(env.MAX_EPUB_MB || (isVercel ? 4 : 50)),
   maxImageMb: Number(env.MAX_IMAGE_MB || (isVercel ? 4 : 8)),
 
+  // ---- Login Google (Sign in with Google) ----
+  // Client ID dari Google Cloud Console → APIs & Services → Credentials → OAuth client ID (Web application).
+  // Boleh publik. Kosong = tombol login Google dinonaktifkan.
+  google: {
+    clientId: (env.GOOGLE_CLIENT_ID || '').trim(),
+    // hanya untuk pengujian: arahkan ke JWKS tiruan
+    jwksUrl: env.GOOGLE_JWKS_URL || 'https://www.googleapis.com/oauth2/v3/certs'
+  },
+  sessionAkunHari: Number(env.AKUN_SESSION_DAYS || 30),
+
   // ---- Store ----
   appFee: Number(env.APP_FEE_IDR || 5000),
   storePublicUrl: (env.STORE_PUBLIC_URL || '').replace(/\/+$/, ''), // alamat store.html di landing, untuk redirect setelah bayar

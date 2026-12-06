@@ -35,4 +35,22 @@ Root Directory `Backend`. `api/index.js` + `vercel.json` menjalankan Express seb
 Otomatis di Vercel: `TRUST_PROXY=1`, `PUBLIC_BASE_URL` = domain produksi proyek, batas unggah EPUB/sampul 4 MB
 (fungsi Vercel hanya menerima isi request 4,5 MB; untuk file lebih besar perlu object storage seperti R2).
 
+## Akun pengguna, pencapaian, dan statistik
+Migrasi `009_akun_dan_statistik.sql` menambah tabel akun Google, sesi, aktivitas baca, pengunjung, dan pengaturan.
+Jalankan `npm run migrate`, lalu (bila memakai user terbatas) `db/roles.sql` ulang.
+
+| Endpoint | Fungsi |
+|---|---|
+| `GET /api/akun/config` | Client ID Google untuk landing |
+| `POST /api/akun/google` | Masuk: kirim `credential` dari Google; opsional `tokenPembaca` (progres anonim ikut digabung) dan `vid` |
+| `GET /api/akun/me`, `POST /api/akun/logout`, `DELETE /api/akun/me` | Profil, keluar, hapus akun |
+| `GET /api/akun/pencapaian`, `GET /api/akun/progres` | Pencapaian membaca, progres per buku |
+| `GET /api/akun/pesanan`, `POST /api/akun/pesanan/klaim` | Pesanan milik akun (tanpa alamat/telepon) |
+| `GET /api/stats`, `POST /api/stats/ping` | Jumlah pengunjung & yang online (angka nyata) |
+| `/api/admin/statistik/*` | Menu CMS: ringkasan, daftar akun & pengunjung, pengaturan tampilan, tandai uji, bersihkan data |
+
+Token sesi akun dikirim lewat header `Authorization: Bearer …` dan juga diterima `/api/reader`, jadi progres baca
+otomatis tersimpan ke akun. Token pembaca anonim lama tetap berlaku. Google ID token diverifikasi di server
+(tanda tangan RS256, `aud`, `iss`, `exp`, `email_verified`).
+
 Migrasi dijalankan dari komputer lokal ke database produksi: `npm run migrate` dengan `DATABASE_URL` produksi.

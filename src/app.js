@@ -15,6 +15,9 @@ import booksRouter from './routes/books.js';
 import readerRouter from './routes/reader.js';
 import storeRouter from './routes/store.js';
 import filesRouter from './routes/files.js';
+import akunRouter from './routes/akun.js';
+import statistikRouter from './routes/statistik.js';
+import adminStatistikRouter from './routes/admin-statistik.js';
 
 export function createApp() {
   const app = express();
@@ -69,6 +72,8 @@ export function createApp() {
   app.use('/api/reader', readerRouter);
   app.use('/api/store', storeRouter);
   app.use('/files', filesRouter);
+  app.use('/api/akun', akunRouter);       // login Google, pencapaian, pesanan milik akun
+  app.use('/api/stats', statistikRouter); // jumlah pengunjung & yang sedang online
 
   // ---- Area admin: dibatasi IP (bila diatur), tidak di-cache, wajib JSON ----
   const ipGuard = buatIpGuard(config.adminAllowedIps);
@@ -79,6 +84,7 @@ export function createApp() {
   app.use('/api/admin/upload', ...rantaiAdmin, adminBukuRouter);
   app.use('/api/admin/produk', ...rantaiAdmin, produkRouter);
   app.use('/api/admin/pesanan', ...rantaiAdmin, pesananRouter);
+  app.use('/api/admin/statistik', ...rantaiAdmin, adminStatistikRouter);
   app.use('/api/admin', ...rantaiAdmin, adminRouter);
   app.use('/api', (req, res) => res.status(404).json({ error: 'Endpoint tidak ditemukan' }));
 

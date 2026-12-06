@@ -8,6 +8,7 @@ import { ApiError, bungkus, ok, penangananError } from '../lib/respons.js';
 import { ambilTarif, modeTarif, NAMA_TIPE } from '../lib/shipping.js';
 import { buatTransaksi, siap as midtransSiap, signatureSah, snapBase, urlSnapJs } from '../lib/midtrans.js';
 import { kodePesanan, LABEL_STATUS, samaToken, terapkanNotifikasi, tokenStatus } from '../lib/pesanan.js';
+import { penggunaDariRequest } from '../lib/akun.js';
 
 /**
  * API Store untuk landing. Format respons seragam { ok, data }.
@@ -38,7 +39,7 @@ router.post('/midtrans/notification', bungkus(async (req, res) => {
 }));
 
 const corsOrigin = '*';
-router.use(cors({ origin: corsOrigin, methods: ['GET', 'POST', 'OPTIONS'], allowedHeaders: ['Content-Type'], maxAge: 600 }));
+router.use(cors({ origin: corsOrigin, methods: ['GET', 'POST', 'OPTIONS'], allowedHeaders: ['Content-Type', 'Authorization'], maxAge: 600 }));
 router.use((req, res, next) => { res.set('Cache-Control', 'no-store'); next(); });
 
 const batas = (windowMs, limit, pesan) => rateLimit({
@@ -219,6 +220,9 @@ router.post('/checkout', batas(10 * 60_000, 12, 'Terlalu banyak percobaan checko
         subtotal, pilih.harga, biayaLayanan, total, berat, statusToken]
     );
     const pesananId = rows[0].id;
+    // Bila pembeli sedang login, pesanan terhubung ke akunnya (dilihat di menu Akun)
+    const pengguna = await penggunaDariRequest(req).catch(() => null);
+    if (pengguna) await client.query('update pesanan set pengguna_id = $2 where id = $1', [pesananId, pengguna.id]);
     for (const i of rinci) {
       await client.query(
         `insert into pesanan_item (pesanan_id, varian_id, produk_nama, varian_nama, harga, qty, berat_gram) values ($1,$2,$3,$4,$5,$6,$7)`,

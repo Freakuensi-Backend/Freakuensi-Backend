@@ -5,11 +5,12 @@ import rateLimit from 'express-rate-limit';
 import { config } from '../config.js';
 import { pool, query } from '../db.js';
 import { ApiError, bungkus, ok, penangananError } from '../lib/respons.js';
+import { catatAktivitasBaca, pembacaMilikPengguna, penggunaDariRequest } from '../lib/akun.js';
 
 /**
  * Data pembaca: progres, penanda (bookmark), dan anotasi (highlight + catatan).
- * Pembaca anonim — tidak ada akun. Identitasnya token acak yang disimpan browser (localStorage);
- * di database hanya hash token yang tersimpan. Data pembaca TIDAK pernah ditampilkan ke publik.
+ * Pembaca bisa anonim (token acak di browser; di database hanya hash-nya) atau masuk dengan akun Google
+ * (token sesi akun diterima di sini, jadi progres tersimpan ke akun dan ikut ke perangkat lain). Data pembaca TIDAK pernah ditampilkan ke publik.
  */
 const router = Router();
 const corsOrigin = '*';
@@ -45,11 +46,14 @@ const auth = bungkus(async (req, res, next) => {
   if (!m) throw new ApiError(401, 'TOKEN_PEMBACA', 'Token pembaca diperlukan');
   const { rows } = await query(
     `update pembaca set terakhir_aktif = case when terakhir_aktif < now() - interval '5 minutes' then now() else terakhir_aktif end
-      where token_hash = $1 returning id`,
+      where token_hash = $1 returning coalesce(digabung_ke, id) as id`,
     [hashToken(m[1])]
   );
-  if (!rows[0]) throw new ApiError(401, 'TOKEN_PEMBACA', 'Token pembaca tidak dikenal');
-  req.pembacaId = rows[0].id;
+  if (rows[0]) { req.pembacaId = rows[0].id; return next(); } // pembaca anonim (atau yang sudah digabung ke akun)
+  // Token sesi akun (login Google): data baca milik akun
+  const pengguna = await penggunaDariRequest(req);
+  if (!pengguna) throw new ApiError(401, 'TOKEN_PEMBACA', 'Token pembaca tidak dikenal');
+  req.pembacaId = await pembacaMilikPengguna(pengguna.id);
   next();
 });
 
@@ -99,6 +103,7 @@ router.put(`${rute}/progress`, auth, bukuDariSlug, bungkus(async (req, res) => {
      on conflict (pembaca_id, buku_id) do update set cfi = excluded.cfi, persen = excluded.persen, diperbarui_pada = now()`,
     [req.pembacaId, req.bukuId, cfi, persen]
   );
+  await catatAktivitasBaca(req.pembacaId, req.bukuId, persen); // untuk pencapaian di menu Akun
   ok(res, { tersimpan: true });
 }));
 
