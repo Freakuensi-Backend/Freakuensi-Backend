@@ -6,7 +6,8 @@ import { pool, query } from '../db.js';
 import { ApiError, bungkus, ok, penangananError } from '../lib/respons.js';
 import { GoogleError, verifikasiIdToken } from '../lib/google.js';
 import {
-  buatSesiPengguna, gabungkanPembaca, hashToken, hitungPencapaian, pembacaMilikPengguna, wajibLogin
+  buatSesiPengguna, gabungkanPembaca, hashToken, hitungPencapaian, pembacaMilikPengguna, wajibLogin,
+  buatPenggunaSandi, cobaLoginSandi
 } from '../lib/akun.js';
 import { LABEL_STATUS, samaToken } from '../lib/pesanan.js';
 
@@ -76,6 +77,30 @@ router.post('/google', batas(15 * 60_000, 30, 'Terlalu banyak percobaan masuk, c
     token, digabung,
     pengguna: bentukPengguna({ id: u.id, email: u.email, nama: u.nama, foto: u.foto, dibuatPada: u.dibuat_pada, loginTerakhir: u.login_terakhir })
   }, null, 201);
+}));
+
+// Daftar akun baru dengan username + sandi
+router.post('/register', bungkus(async (req, res) => {
+  const { username, email, sandi, nama } = req.body || {};
+  const u = await buatPenggunaSandi(username, email, sandi, nama);
+  const pembacaId = await pembacaMilikPengguna(u.id);
+  const token = await buatSesiPengguna(req, u.id);
+  ok(res, {
+    token, pengguna: bentukPengguna({ id: u.id, email: u.email, nama: u.nama, foto: u.foto, dibuatPada: u.dibuat_pada, loginTerakhir: u.login_terakhir })
+  }, null, 201);
+}));
+
+// Masuk dengan username/email + sandi
+router.post('/login', bungkus(async (req, res) => {
+  const { username, email, sandi } = req.body || {};
+  const identifier = username || email || '';
+  const u = await cobaLoginSandi(identifier, sandi);
+  if (!u) throw new ApiError(401, 'LOGIN_GAGAL', 'Username/email atau sandi tidak sesuai');
+  const pembacaId = await pembacaMilikPengguna(u.id);
+  const token = await buatSesiPengguna(req, u.id);
+  ok(res, {
+    token, pengguna: bentukPengguna({ id: u.id, email: u.email, nama: u.nama, foto: u.foto, dibuatPada: u.dibuat_pada, loginTerakhir: u.login_terakhir })
+  });
 }));
 
 router.get('/me', wajibLogin, bungkus(async (req, res) => ok(res, bentukPengguna(req.pengguna))));

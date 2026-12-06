@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { catat } from '../audit.js';
 import { pool, query } from '../db.js';
 import { buangCacheStatistik, hitungAngka, JENDELA_ONLINE_DETIK, ambilPengaturan } from './statistik.js';
+import { resetSandiPengguna, hapusPengguna } from '../lib/akun.js';
 
 /**
  * Menu CMS "Pengunjung & akun": melihat data nyata pengunjung dan akun Google,
@@ -88,10 +89,10 @@ router.get('/pengguna', wrap(async (req, res) => {
   const q = String(req.query.q || '').trim().slice(0, 100);
   const param = [];
   let w = '';
-  if (q) { param.push(`%${q.replace(/[\\%_]/g, '\\$&')}%`); w = `where u.email ilike $1 or u.nama ilike $1`; }
+  if (q) { param.push(`%${q.replace(/[\\%_]/g, '\\$&')}%`); w = `where u.email ilike $1 or u.nama ilike $1 or u.username ilike $1`; }
   const total = (await query(`select count(*)::int as n from pengguna u ${w}`, param)).rows[0].n;
   const { rows } = await query(
-    `select u.id, u.email, u.nama, u.dibuat_pada, u.login_terakhir, u.jumlah_login,
+    `select u.id, u.username, u.email, u.nama, u.dibuat_pada, u.login_terakhir, u.jumlah_login,
             coalesce(ab.hari, 0)::int as hari_membaca,
             coalesce(pb.selesai, 0)::int as buku_selesai,
             coalesce(pb.dimulai, 0)::int as buku_dimulai,
@@ -104,6 +105,26 @@ router.get('/pengguna', wrap(async (req, res) => {
        left join lateral (select count(*) as n from pesanan o where o.pengguna_id = u.id) ps on true
        ${w} order by u.login_terakhir desc limit ${per} offset ${(hal - 1) * per}`, param);
   res.json({ total, halaman: hal, per, jumlahHalaman: Math.max(1, Math.ceil(total / per)), data: rows });
+}));
+
+// Admin reset password pengguna (tanpa verifikasi email)
+router.patch('/pengguna/:id/password', wrap(async (req, res) => {
+  const id = /^[0-9a-f-]{36}$/.test(req.params.id) ? req.params.id : null;
+  const { sandi } = req.body || {};
+  if (!id || !sandi) return res.status(400).json({ error: 'Data tidak valid' });
+  const u = await resetSandiPengguna(id, sandi);
+  await catat(req, 'reset_sandi_pengguna', { target: `pengguna:${id}` });
+  res.json({ id: u.id, email: u.email, nama: u.nama, disandi: true });
+}));
+
+// Admin hapus pengguna (data baca ikut terhapus, riwayat pesanan tetap ada)
+router.delete('/pengguna/:id', wrap(async (req, res) => {
+  const id = /^[0-9a-f-]{36}$/.test(req.params.id) ? req.params.id : null;
+  if (!id) return res.status(400).json({ error: 'ID pengguna tidak valid' });
+  await hapusPengguna(id);
+  buangCacheStatistik();
+  await catat(req, 'hapus_pengguna', { target: `pengguna:${id}` });
+  res.json({ id, dihapus: true });
 }));
 
 // Hapus seluruh data hitungan kunjungan (mis. setelah masa uji). Akun pengguna tidak ikut terhapus.

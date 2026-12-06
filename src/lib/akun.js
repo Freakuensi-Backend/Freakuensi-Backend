@@ -1,3 +1,4 @@
+import bcrypt from 'bcryptjs';
 import crypto from 'node:crypto';
 import { config } from '../config.js';
 import { pool, query } from '../db.js';
@@ -5,6 +6,7 @@ import { ApiError, bungkus } from './respons.js';
 import { urlBerkas } from './storage.js';
 
 export const hashToken = (t) => crypto.createHmac('sha256', config.sessionSecret).update(t).digest('hex');
+const POLA_USERNAME = /^[a-z0-9_.-]{3,40}$/;
 const POLA_BEARER = /^Bearer ([A-Za-z0-9_-]{40,60})$/;
 const MAKS_SESI_PER_AKUN = 10;
 export const AMBANG_TAMAT = 97; // persen baca yang dianggap "tamat"
@@ -118,6 +120,75 @@ export async function gabungkanPembaca(tokenAnonim, ke) {
   } finally {
     client.release();
   }
+}
+
+/* ---------- Pendaftaran dan login dengan sandi ---------- */
+
+const MIN_PASSWORD = 8;
+const TERLARANG_SANDI = ['password', 'qwerty', '123456', 'abcdef', 'freakuensi', 'frekuensi', 'anggit', 'letmein'];
+
+export function cekKekuatanSandi(pw) {
+  if (typeof pw !== 'string') return 'Sandi tidak valid';
+  if (pw.length < MIN_PASSWORD) return `Sandi minimal ${MIN_PASSWORD} karakter`;
+  const kecil = pw.toLowerCase();
+  if (TERLARANG_SANDI.some((k) => kecil.includes(k))) return 'Sandi terlalu mudah ditebak';
+  if (new Set(pw).size < 4) return 'Sandi terlalu monoton';
+  return null;
+}
+
+export async function buatPenggunaSandi(username, email, sandi, nama = '') {
+  if (!POLA_USERNAME.test(username)) throw new ApiError(400, 'VALIDASI', 'Username 3–40 karakter, huruf kecil, angka, titik, garis bawah, atau strip.', { username: 'Format username tidak valid' });
+  const galat = cekKekuatanSandi(sandi);
+  if (galat) throw new ApiError(400, 'VALIDASI', galat, { sandi: galat });
+  const emailL = String(email || '').toLowerCase().slice(0, 254);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailL)) throw new ApiError(400, 'VALIDASI', 'Email tidak valid', { email: 'Email tidak valid' });
+
+  const passwordHash = await bcrypt.hash(sandi, 12);
+  const { rows } = await query(
+    `insert into pengguna (username, email, password_hash, nama, google_sub, foto)
+     values ($1, $2, $3, $4, NULL, '')
+     returning id, username, email, nama, foto, dibuat_pada, login_terakhir, jumlah_login`,
+    [username.toLowerCase(), emailL, passwordHash, nama || username]
+  );
+  return rows[0];
+}
+
+export async function cobaLoginSandi(identifier, sandi) {
+  const iden = String(identifier || '').trim().toLowerCase();
+  if (!iden || !sandi) return null;
+  const byUsername = POLA_USERNAME.test(iden);
+  const { rows } = await query(
+    `select id, username, email, password_hash, nama, foto, dibuat_pada, login_terakhir, jumlah_login
+       from pengguna
+      where ${byUsername ? 'lower(username) = $1' : 'lower(email) = $1'}`,
+    [iden]
+  );
+  const u = rows[0];
+  if (!u || !u.password_hash) return null;
+  const cocok = await bcrypt.compare(sandi, u.password_hash);
+  if (!cocok) return null;
+  await query('update pengguna set login_terakhir = now(), jumlah_login = jumlah_login + 1 where id = $1', [u.id]);
+  return {
+    id: u.id, email: u.email, nama: u.nama, foto: u.foto,
+    dibuatPada: u.dibuat_pada, loginTerakhir: u.login_terakhir, jumlahLogin: u.jumlah_login
+  };
+}
+
+export async function resetSandiPengguna(penggunaId, sandiBaru) {
+  const galat = cekKekuatanSandi(sandiBaru);
+  if (galat) throw new ApiError(400, 'VALIDASI', galat, { sandi: galat });
+  const passwordHash = await bcrypt.hash(sandiBaru, 12);
+  const { rows } = await query(
+    `update pengguna set password_hash = $2 where id = $1 returning id, email, nama`,
+    [penggunaId, passwordHash]
+  );
+  if (!rows[0]) throw new ApiError(404, 'TIDAK_DITEMUKAN', 'Pengguna tidak ditemukan');
+  return rows[0];
+}
+
+export async function hapusPengguna(penggunaId) {
+  await pool.query('delete from pembaca where pengguna_id = $1', [penggunaId]);
+  await pool.query('delete from pengguna where id = $1', [penggunaId]);
 }
 
 /* ---------- Aktivitas membaca (dipanggil saat progres disimpan) ---------- */
