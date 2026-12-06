@@ -218,15 +218,15 @@ export async function catatAktivitasBaca(pembacaId, bukuId, persen) {
 
 /* ---------- Pencapaian ---------- */
 export const DEFINISI_LENCANA = [
-  { kode: 'pembaca-baru', nama: 'Pembaca Baru', deskripsi: 'Mulai membaca buku pertamamu', ukur: 'bukuDimulai', target: 1 },
+  { kode: 'penantang-baru', nama: 'Penantang Baru', deskripsi: 'Mulai membaca buku pertamamu', ukur: 'bukuDimulai', target: 1 },
   { kode: 'tamat-pertama', nama: 'Tamat Pertama', deskripsi: 'Menamatkan 1 buku', ukur: 'bukuSelesai', target: 1 },
-  { kode: 'kutu-buku', nama: 'Kutu Buku', deskripsi: 'Menamatkan 5 buku', ukur: 'bukuSelesai', target: 5 },
-  { kode: 'sepuluh-hari', nama: 'Sepuluh Hari', deskripsi: 'Membaca di 10 hari berbeda', ukur: 'hariMembaca', target: 10 },
+  { kode: 'page-slayer', nama: 'Page Slayer', deskripsi: 'Menamatkan 5 buku', ukur: 'bukuSelesai', target: 5 },
+  { kode: 'Pembaca-konsisten', nama: 'Pembaca Konsisten', deskripsi: 'Membaca di 10 hari berbeda', ukur: 'hariMembaca', target: 10 },
   { kode: 'rutin-3', nama: 'Mulai Rutin', deskripsi: 'Membaca 3 hari berturut-turut', ukur: 'rentetanTerpanjang', target: 3 },
   { kode: 'rutin-7', nama: 'Seminggu Penuh', deskripsi: 'Membaca 7 hari berturut-turut', ukur: 'rentetanTerpanjang', target: 7 },
-  { kode: 'rutin-30', nama: 'Sebulan Konsisten', deskripsi: 'Membaca 30 hari berturut-turut', ukur: 'rentetanTerpanjang', target: 30 },
-  { kode: 'jam-terbang', nama: 'Jam Terbang', deskripsi: 'Total 10 jam waktu membaca', ukur: 'detikTotal', target: 36000 },
-  { kode: 'penyorot', nama: 'Penyorot', deskripsi: 'Menandai 10 kutipan', ukur: 'jumlahAnotasi', target: 10 }
+  { kode: 'the-goat', nama: 'The Goat', deskripsi: 'Membaca 30 hari berturut-turut', ukur: 'rentetanTerpanjang', target: 30 },
+  { kode: 'lost-in-pages', nama: 'Lost in Pages', deskripsi: 'Total 10 jam waktu membaca', ukur: 'detikTotal', target: 36000 },
+  { kode: 'yang bertanda', nama: 'yang Bertanda', deskripsi: 'Menandai 10 kutipan', ukur: 'jumlahAnotasi', target: 10 }
 ];
 
 const hariKe = (iso) => Math.round(Date.parse(`${iso}T00:00:00Z`) / 86_400_000);
