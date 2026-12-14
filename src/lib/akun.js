@@ -220,12 +220,12 @@ export async function catatAktivitasBaca(pembacaId, bukuId, persen) {
 export const DEFINISI_LENCANA = [
   { kode: 'penantang-baru', nama: 'Penantang Baru', deskripsi: 'Mulai membaca buku pertamamu', ukur: 'bukuDimulai', target: 1 },
   { kode: 'tamat-pertama', nama: 'Tamat Pertama', deskripsi: 'Menamatkan 1 buku', ukur: 'bukuSelesai', target: 1 },
-  { kode: 'membuka mata', nama: 'Membuka Mata', deskripsi: 'Menamatkan 5 buku', ukur: 'bukuSelesai', target: 5 },
+  { kode: 'membuka-mata', nama: 'Membuka Mata', deskripsi: 'Menamatkan 5 buku', ukur: 'bukuSelesai', target: 5 },
   { kode: 'pembaca-konsisten', nama: 'Pembaca Konsisten', deskripsi: 'Membaca di 10 hari berbeda', ukur: 'hariMembaca', target: 10 },
   { kode: 'rutin-3', nama: 'Mulai Rutin', deskripsi: 'Membaca 3 hari berturut-turut', ukur: 'rentetanTerpanjang', target: 3 },
   { kode: 'rutin-7', nama: 'Seminggu Penuh', deskripsi: 'Membaca 7 hari berturut-turut', ukur: 'rentetanTerpanjang', target: 7 },
   { kode: 'the-goat', nama: 'The Goat', deskripsi: 'Membaca 30 hari berturut-turut', ukur: 'rentetanTerpanjang', target: 30 },
-  { kode: 'mata-pedess', nama: 'Mata Pedess', deskripsi: 'Total 10 jam waktu membaca', ukur: 'detikTotal', target: 36000 },
+  { kode: 'pembaca', nama: 'Pembaca', deskripsi: 'Total 10 jam waktu membaca', ukur: 'detikTotal', target: 36000 },
   { kode: 'penanda', nama: 'Penanda', deskripsi: 'Menandai 10 kutipan', ukur: 'jumlahAnotasi', target: 10 }
 ];
 
